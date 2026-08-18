@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ReelForge · AI Reel & TikTok Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="bg-orbs"><span></span><span></span><span></span></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">▶</span> ReelForge
+      </div>
+      <div class="badges" id="capBadges"></div>
+    </header>
+
+    <main class="layout">
+      <!-- LEFT: controls -->
+      <section class="panel">
+        <h1>Generate a full reel<br /><span>from a single idea.</span></h1>
+        <p class="sub">
+          Describe your video. We write the script, pull the clips, add animated captions and
+          music, then render a ready-to-post 9:16 video.
+        </p>
+
+        <label class="field">
+          <span>What's your reel about?</span>
+          <textarea id="topic" rows="3" placeholder="e.g. 3 morning habits that changed my life"></textarea>
+        </label>
+
+        <div class="row">
+          <label class="field">
+            <span>Tone</span>
+            <select id="tone">
+              <option value="energetic">Energetic</option>
+              <option value="calm">Calm / aesthetic</option>
+              <option value="funny">Funny</option>
+              <option value="educational">Educational</option>
+              <option value="luxury">Luxury / cinematic</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Length: <b id="durLabel">25s</b></span>
+            <input type="range" id="duration" min="10" max="45" step="5" value="25" />
+          </label>
+        </div>
+
+        <button class="btn primary" id="genBtn">✨ Write my script</button>
+
+        <div id="scriptBox" class="script-box hidden">
+          <div class="script-head">
+            <h3 id="scriptTitle">Your script</h3>
+            <span class="tag" id="scriptSource"></span>
+          </div>
+          <p class="hint">Edit any caption before rendering.</p>
+          <div id="scenes"></div>
+
+          <label class="field upload">
+            <span>Optional: use your own clips (one per scene, in order)</span>
+            <input type="file" id="clips" accept="video/*" multiple />
+          </label>
+
+          <button class="btn primary" id="renderBtn">🎬 Render my reel</button>
+        </div>
+
+        <div id="progress" class="progress hidden">
+          <div class="spinner"></div>
+          <div class="prog-log" id="progLog">Starting…</div>
+        </div>
+      </section>
+
+      <!-- RIGHT: phone preview -->
+      <section class="preview">
+        <div class="phone">
+          <div class="notch"></div>
+          <div class="screen" id="screen">
+            <video id="video" playsinline controls loop class="hidden"></video>
+            <div class="placeholder" id="placeholder">
+              <div class="ph-icon">🎞️</div>
+              <p>Your reel preview<br />will appear here</p>
+            </div>
+          </div>
+        </div>
+        <a id="downloadBtn" class="btn ghost hidden" download="reel.mp4">⬇ Download MP4</a>
+      </section>
+    </main>
+
+    <footer class="foot">
+      Built with FFmpeg · <span id="footNote"></span>
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
